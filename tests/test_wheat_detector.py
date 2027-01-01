@@ -11,6 +11,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
+import pytest
 from karu.queue import Worker
 from karu.testing import TestClient
 
@@ -84,7 +85,7 @@ def _write_html_report(
 </head>
 <body>
   <h1>DINOv2-small Wheat Detector — Hard-Negative & Spatial Localization</h1>
-  <p class="sub">Karu + <code>karu-ml</code> + <code>karu.workflow</code> · Real Hugging Face photos (Global Wheat vs. Crop Weeds, Greenhouse Weeds, and Beans)</p>
+  <p class="sub">Karu + <code>karu-contrib[ml]</code> + <code>karu.workflow</code> · Real Hugging Face photos (Global Wheat vs. Crop Weeds, Greenhouse Weeds, and Beans)</p>
   <div class="stats">
     <div class="stat"><div class="k">Unseen Test Acc</div><div class="v">{summary['test_acc']:.1%}</div></div>
     <div class="stat"><div class="k">Precision / Recall</div><div class="v">{summary['precision']:.0%} / {summary['recall']:.0%}</div></div>
@@ -104,7 +105,10 @@ def _write_html_report(
 
 
 async def test_real_wheat_detector_hard_negatives_and_spatial_localization() -> None:
+    onnx_path = APP_ROOT / "storage" / "models" / "dinov2-small-q8.onnx"
     manifest_path = APP_ROOT / "storage" / "datasets" / "wheat_dataset" / "manifest.json"
+    if not onnx_path.is_file() or not manifest_path.is_file():
+        pytest.skip("DINOv2 ONNX weights or wheat dataset not downloaded; see README Quickstart step 2")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 
     app = create_app(load_mode="eager", batch_size=4, batch_wait_ms=8.0, max_workers=2)

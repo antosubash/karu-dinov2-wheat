@@ -1,6 +1,6 @@
 # Karu DINOv2 Wheat Detector & Active-Learning Labeller
 
-A full-stack ML application built on [**Karu**](https://github.com/antosubash/karu), `karu-ml`, `karu.workflow`, and Karu `S3Disk` (`obstore`).
+A full-stack ML application built on [**Karu**](https://github.com/antosubash/karu), [`karu-contrib[ml]`](https://github.com/antosubash/karu-contrib), `karu.workflow`, and Karu `S3Disk` (`obstore`).
 
 It uses a quantized **DINOv2-small ONNX** vision backbone (`Xenova/dinov2-small`, 24 MB int8) for:
 - **Image classification** (`POST /api/classify`) using a pure-NumPy cosine-prototype head (zero pickle)
@@ -60,4 +60,4 @@ PYTHONPATH=. uv run pytest -v
 | `POST /api/labeller/retrain` | Trigger durable `TrainClassifierWorkflow` (`202 Accepted` + `run_id`) |
 | `POST /api/classify` | Classify image bytes with active prototype head |
 | `POST /api/detect` | Spatial `16 × 16` wheat heatmap, coverage %, and connected-component bounding boxes |
-| `GET /up`, `GET /ready` | Liveness and `karu-ml` model readiness checks |
+| `GET /up`, `GET /ready` | Liveness and `karu-contrib[ml]` model readiness checks |

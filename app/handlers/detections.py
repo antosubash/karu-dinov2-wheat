@@ -6,7 +6,7 @@ import time
 
 import karu
 from karu import web
-from karu_ml import ModelRegistry
+from karu_contrib.ml import ModelRegistry
 
 from app.ml.classifier import ClassifierStore
 from app.ml.detector import localize_target

@@ -9,7 +9,7 @@ import pytest
 from karu.queue import Worker
 from karu.storage import S3Config, S3Disk
 from karu.testing import TestClient
-from karu_ml.testing import fake_ml
+from karu_contrib.ml.testing import fake_ml
 from PIL import Image
 
 from app.bootstrap import build_storage_disks, create_app, s3_config_from_env

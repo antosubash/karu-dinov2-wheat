@@ -11,9 +11,10 @@ import time
 from pathlib import Path
 from typing import Any
 
+import pytest
 from karu.queue import Worker
 from karu.testing import TestClient
-from karu_ml.testing import fake_ml
+from karu_contrib.ml.testing import fake_ml
 from PIL import Image, ImageDraw
 
 from app.bootstrap import APP_ROOT, create_app
@@ -137,6 +138,8 @@ async def test_real_dinov2_onnx_workflow_approval_and_classification(tmp_path: P
     models_dir.mkdir(parents=True)
     # Copy the verified 24MB ONNX artifact into this test's isolated storage root
     src_onnx = APP_ROOT / "storage" / "models" / "dinov2-small-q8.onnx"
+    if not src_onnx.is_file():
+        pytest.skip("DINOv2 ONNX weights not downloaded; see README Quickstart step 2")
     shutil.copy2(src_onnx, models_dir / "dinov2-small-q8.onnx")
 
     app = create_app(
