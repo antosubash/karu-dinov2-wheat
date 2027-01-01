@@ -1,0 +1,17 @@
+# Python & tooling
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+uv.lock
+
+# Environment secrets
+.env
+
+# Large model weights, generated heads, datasets, and HTML previews
+storage/models/*.onnx
+storage/models/head.json
+storage/models/candidates/
+storage/datasets/
+wheat_labeller_preview.html
