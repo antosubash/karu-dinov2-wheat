@@ -7,7 +7,7 @@ from typing import Any
 
 import karu
 from karu import workflow
-from karu_ml import ModelRegistry
+from karu_contrib.ml import ModelRegistry
 
 from app.ml.classifier import ClassifierStore, PrototypeClassifier, evaluate_accuracy, fit_prototypes
 

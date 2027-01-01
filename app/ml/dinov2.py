@@ -9,7 +9,7 @@ from typing import Any
 
 import numpy as np
 import onnxruntime as ort
-from karu_ml import StagedArtifact, stage_artifact
+from karu_contrib.ml import StagedArtifact, stage_artifact
 from PIL import Image
 
 # Verified SHA-256 of Xenova/dinov2-small onnx/model_quantized.onnx

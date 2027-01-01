@@ -7,7 +7,7 @@ from pathlib import Path
 
 from karu.queue import Worker
 from karu.testing import TestClient
-from karu_ml.testing import fake_ml
+from karu_contrib.ml.testing import fake_ml
 from PIL import Image
 
 from app.bootstrap import create_app

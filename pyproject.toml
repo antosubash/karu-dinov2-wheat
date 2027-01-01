@@ -1,11 +1,11 @@
 [project]
 name = "dinov2-classifier"
 version = "0.1.0"
-description = "Small DINOv2-small image classifier showcasing Karu + karu-ml + karu.workflow"
+description = "Small DINOv2-small image classifier showcasing Karu + karu-contrib[ml] + karu.workflow"
 requires-python = ">=3.12"
 dependencies = [
-    "karu[sqlite,storage]",
-    "karu-ml",
+    "karu[sqlite,storage]>=0.0.12",
+    "karu-contrib[ml]>=0.0.1",
     "onnxruntime>=1.20",
     "pillow>=11.0",
     "numpy>=2.0",
@@ -16,10 +16,6 @@ dev = [
     "pytest>=8.3",
     "pytest-asyncio>=0.25",
 ]
-
-[tool.uv.sources]
-karu = { git = "https://github.com/antosubash/karu.git", branch = "main", subdirectory = "packages/karu" }
-karu-ml = { git = "https://github.com/antosubash/karu.git", branch = "main", subdirectory = "packages/karu-ml" }
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

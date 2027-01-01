@@ -8,13 +8,12 @@ from pathlib import Path
 from typing import Any
 
 import karu
-from karu import App, Options, Registrar, Routes
-from karu._internal.json import SecretStr
+from karu import App, Options, Registrar, Routes, SecretStr
 from karu.config.env import read_testing_env
 from karu.queue import MemoryDriver
 from karu.storage import Disk, LocalDisk, S3Config, S3Disk
 from karu.workflow.store_memory import MemoryWorkflowStore
-from karu_ml import MLModels, MLPackage, ModelSpec
+from karu_contrib.ml import MLModels, MLPackage, ModelSpec
 
 from app.handlers import classifications, detections, labeller
 from app.ml.classifier import ClassifierStore
