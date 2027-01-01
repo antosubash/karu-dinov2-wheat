@@ -18,8 +18,8 @@ dev = [
 ]
 
 [tool.uv.sources]
-karu = { git = "https://github.com/antosubash/karu.git", branch = "feat/karu-ml-serving", subdirectory = "packages/karu" }
-karu-ml = { git = "https://github.com/antosubash/karu.git", branch = "feat/karu-ml-serving", subdirectory = "packages/karu-ml" }
+karu = { git = "https://github.com/antosubash/karu.git", branch = "main", subdirectory = "packages/karu" }
+karu-ml = { git = "https://github.com/antosubash/karu.git", branch = "main", subdirectory = "packages/karu-ml" }
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
